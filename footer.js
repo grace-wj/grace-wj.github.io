@@ -9,7 +9,7 @@
     footer.className = 'site-footer';
     footer.innerHTML = `
       <div class="site-footer-inner">
-        <span class="footer-name">© ${year} grace juan</span>
+        <span class="footer-name">© ${year} gray juan</span>
         <nav class="footer-links" aria-label="footer">
           <a href="mailto:grayswan795@gmail.com">email</a>
           <a href="https://github.com/grace-wj" target="_blank" rel="noopener">github</a>

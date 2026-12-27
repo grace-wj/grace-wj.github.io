@@ -492,7 +492,7 @@ nav.tag-filter a:hover {
 /* hero: morphing wordmark masthead (left) + serif lead bio & contact strip (right).
    pulled up tight under the nav. */
 .home .hero {
-  margin: -4rem 0 3.5rem;
+  margin: -1.5rem 0 3.5rem;
 }
 
 /* two-column hero row; stacks on narrow screens (see media query below). */
@@ -518,7 +518,7 @@ nav.tag-filter a:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0.75rem 0 0;
+  margin: 1.25rem 0 0;
 }
 /* easter-egg link under the wordmark → the making-of page */
 .wm-colophon {
@@ -569,8 +569,8 @@ nav.tag-filter a:hover {
 /* masthead: hand-lettered wordmark, ~2/3 of the column, left-aligned.
    click/tap morphs between designs (see wordmark.js). */
 .masthead {
-  --wm-x: -1.5rem;              /* visual nudge left (negative = toward page gutter) */
-  --wm-y: -0.75rem;             /* visual nudge up (negative = toward nav) */
+  --wm-x: 0rem;                 /* visual nudge left (negative = toward page gutter) */
+  --wm-y: 0rem;                 /* visual nudge up (negative = toward nav) */
   /* it's a <button>: strip the native chrome so only the wordmark shows */
   appearance: none;
   -webkit-appearance: none;
@@ -582,7 +582,7 @@ nav.tag-filter a:hover {
   overflow: visible;            /* don't clip the warp displacement */
   flex: 0 0 auto;
   width: 64%;                   /* ~2/3 of the content column */
-  aspect-ratio: 1795 / 1311;    /* matches the tightly-cropped wordmark canvas */
+  aspect-ratio: 1719 / 1121;    /* matches the tightly-cropped wordmark canvas */
   margin: 0;
   transform: translate(var(--wm-x), var(--wm-y));
   cursor: pointer;
@@ -643,7 +643,7 @@ nav.tag-filter a:hover {
   }
   .masthead #masthead-img {
     height: auto;
-    aspect-ratio: 1795 / 1311;
+    aspect-ratio: 1719 / 1121;
     pointer-events: auto;
   }
 }

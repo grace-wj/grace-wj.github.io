@@ -237,6 +237,9 @@ h2 {
   padding-bottom: 0.4rem;
   border-bottom: 2px solid var(--fg);
 }
+main > h2:first-child {
+  margin-top: 0;
+}
 
 p {
   margin: 0.5rem 0 0.9rem;
@@ -255,10 +258,7 @@ a:hover {
   text-decoration: none;
   box-shadow: 0.15em 0 0 var(--fg), -0.15em 0 0 var(--fg);
 }
-.bio,
-.reading-intro,
-.writing-intro,
-.projects-intro {
+.bio {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--muted);
@@ -414,7 +414,7 @@ ul.project-list li {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  margin: 1.5rem 0 0;
+  margin: 0;
 }
 .project-bento-row {
   display: grid;
@@ -515,7 +515,7 @@ nav.tag-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin: 3rem 0 1.25rem;
+  margin: 0 0 1.25rem;
   padding-bottom: 0.4rem;
   border-bottom: 2px solid var(--fg);
 }
@@ -1131,14 +1131,6 @@ section.book-quotes blockquote cite {
 
 /* ---- quotes page ---- */
 
-.quotes-intro {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin: 0 0 2rem;
-  max-width: 36rem;
-}
-
 /* random surface — three quotes presented like found pages.
    no chrome, generous whitespace, separated by a thin centered rule. */
 .quote-surface {
@@ -1329,18 +1321,10 @@ section.book-quotes blockquote cite {
 
 /* ---- design archive + case studies ---- */
 
-.design-intro {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin: 0 0 2rem;
-  max-width: 36rem;
-}
-
 ul.design-grid {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem 1.25rem;

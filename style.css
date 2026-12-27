@@ -492,7 +492,7 @@ nav.tag-filter a:hover {
 /* hero: morphing wordmark masthead (left) + serif lead bio & contact strip (right).
    pulled up tight under the nav. */
 .home .hero {
-  margin: -1.5rem 0 3.5rem;
+  margin: -1.5rem 0 2.4rem;
 }
 
 /* two-column hero row; stacks on narrow screens (see media query below). */
@@ -518,7 +518,7 @@ nav.tag-filter a:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin: 1.25rem 0 0;
+  margin: 2.35rem 0 0;
 }
 /* easter-egg link under the wordmark → the making-of page */
 .wm-colophon {

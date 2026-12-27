@@ -111,7 +111,7 @@
     const titleBlock = document.createElement('div');
     titleBlock.className = 'title-block';
     const a = document.createElement('a');
-    a.href = post.slug + '.html';
+    a.href = post.url || (post.slug + '.html');
     a.textContent = post.title;
     titleBlock.appendChild(a);
     li.appendChild(titleBlock);

@@ -95,6 +95,13 @@ window.POSTS = [
     tags: ["essay"]
   },
   {
+    url: "/great-ideas.pdf",
+    title: "Great Ideas",
+    date: "2018",
+    summary: "A survey of philosophers and schools of thought. ~30,000 words. PDF.",
+    tags: ["book"]
+  },
+  {
     slug: "on-drug-addiction",
     title: "On Drug Addiction",
     date: "2026-05-13",

@@ -50,32 +50,22 @@
   <div class="project-video-grid" id="project-grid">
     <!-- video tiles rendered from ../projects.js -->
   </div>
-
-  <ul class="project-list project-list-extras" id="project-extras">
-    <!-- non-video entries (e.g. books/pdfs) rendered from ../projects.js -->
-  </ul>
 </main>
 
 <script src="../projects.js"></script>
 <script>
   const projectGrid = document.getElementById('project-grid');
-  const projectExtras = document.getElementById('project-extras');
-  const THUMB_VER = '2';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoverCapable = window.matchMedia('(hover: hover)').matches;
 
   const projects = window.PROJECTS || [];
   const portraits = [];
   const landscapes = [];
-  const extras = [];
 
   for (const p of projects) {
-    if (p.preview) {
-      if (p.orientation === 'portrait') portraits.push(p);
-      else landscapes.push(p);
-    } else {
-      extras.push(p);
-    }
+    if (!p.preview) continue;
+    if (p.orientation === 'portrait') portraits.push(p);
+    else landscapes.push(p);
   }
 
   function makeVideoTile(p, extraClass) {
@@ -188,50 +178,6 @@
       }
     }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
     projectGrid.querySelectorAll('.project-tile').forEach((tile) => io.observe(tile));
-  }
-
-  // Render non-video projects (e.g. Great Ideas) as single-row items below the grid.
-  if (extras.length === 0) {
-    projectExtras.hidden = true;
-  } else {
-    for (const p of extras) {
-      const li = document.createElement('li');
-
-      const thumbLink = document.createElement('a');
-      thumbLink.className = 'project-thumb';
-      thumbLink.href = p.url || '#';
-      thumbLink.setAttribute('aria-hidden', 'true');
-      thumbLink.tabIndex = -1;
-      const thumbFill = document.createElement('span');
-      thumbFill.className = 'thumb-fill';
-      if (p.thumb) {
-        const sep = p.thumb.indexOf('?') === -1 ? '?' : '&';
-        thumbFill.style.setProperty('--thumb-src', 'url("' + p.thumb + sep + 'v=' + THUMB_VER + '")');
-      }
-      thumbLink.appendChild(thumbFill);
-      li.appendChild(thumbLink);
-
-      const text = document.createElement('div');
-      text.className = 'project-meta';
-      const top = document.createElement('div');
-      top.className = 'project-meta-top';
-      const year = document.createElement('span');
-      year.className = 'year';
-      year.textContent = p.year || '';
-      top.appendChild(year);
-      const a = document.createElement('a');
-      a.href = p.url || '#';
-      a.textContent = p.name;
-      top.appendChild(a);
-      text.appendChild(top);
-      const desc = document.createElement('span');
-      desc.className = 'desc';
-      desc.textContent = p.description || '';
-      text.appendChild(desc);
-      li.appendChild(text);
-
-      projectExtras.appendChild(li);
-    }
   }
 </script>
 <script src="/footer.js"></script>

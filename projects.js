@@ -50,13 +50,6 @@ window.PROJECTS = [
     preview: "/projects/previews/jay-zam-preview.mp4",
     cover: "/projects/previews/jay-zam-cover.jpg"
   },
-  {
-    name: "great ideas",
-    url: "/great-ideas.pdf",
-    year: "2018",
-    description: "a survey of philosophers and schools of thought. ~30,000 words. pdf.",
-    thumb: "/projects/thumbs/great-ideas.svg"
-  },
   // {
   //   name: "project name",
   //   url: "https://...",

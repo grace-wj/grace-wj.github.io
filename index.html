@@ -138,7 +138,7 @@
     d.textContent = post.date || '';
     li.appendChild(d);
     const a = document.createElement('a');
-    a.href = '/posts/' + post.slug + '.html';
+    a.href = post.url || ('/posts/' + post.slug + '.html');
     a.textContent = post.title;
     li.appendChild(a);
     postList.appendChild(li);

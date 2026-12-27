@@ -480,11 +480,6 @@ ul.project-list li {
 .project-tile:hover .project-video {
   transform: scale(1.012);
 }
-ul.project-list-extras {
-  margin-top: 2rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--rule);
-}
 
 .more {
   font-family: var(--mono);

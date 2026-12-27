@@ -165,14 +165,28 @@
     projectGrid.appendChild(pairRow);
   }
 
-  // On touch-only devices, gently play whichever tile is centered in the viewport.
+  // On touch-only devices, play only the single most-visible tile in the viewport.
   if (!hoverCapable && !reduceMotion && 'IntersectionObserver' in window) {
+    const ratios = new Map();
+    let activeTile = null;
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) entry.target._startPreview && entry.target._startPreview();
-        else entry.target._stopPreview && entry.target._stopPreview();
+        ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
       }
-    }, { threshold: 0.6 });
+      let bestTile = null;
+      let bestRatio = 0;
+      for (const [tile, ratio] of ratios) {
+        if (ratio >= 0.6 && ratio > bestRatio) {
+          bestRatio = ratio;
+          bestTile = tile;
+        }
+      }
+      if (bestTile !== activeTile) {
+        if (activeTile && activeTile._stopPreview) activeTile._stopPreview();
+        activeTile = bestTile;
+        if (activeTile && activeTile._startPreview) activeTile._startPreview();
+      }
+    }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
     projectGrid.querySelectorAll('.project-tile').forEach((tile) => io.observe(tile));
   }
 

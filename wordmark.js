@@ -18,7 +18,7 @@
     '/wordmarks/wordmark-4.svg?v=2',
     '/wordmarks/wordmark-5.svg?v=2',
     '/wordmarks/wordmark-6.svg?v=2',
-    '/wordmarks/wordmark-7.png?v=2',
+    { light: '/wordmarks/wordmark-7.png?v=2', dark: '/wordmarks/wordmark-7-dark.png?v=2' },
   ];
 
   // Mobile-only fit correction (consumed ONLY by the max-width:820px rule in
@@ -61,8 +61,13 @@
   const img = document.getElementById('masthead-img');
 
   // the mark is painted as a CSS mask (so the theme's --wm-ink colors it); swap
-  // the design by pointing --wm-src at its SVG rather than setting an <img> src.
-  function setSrc(src) { img.style.setProperty('--wm-src', 'url("' + src + '")'); }
+  // the design by pointing --wm-src (and --wm-src-dark for dark themes) at its asset.
+  function setSrc(entry) {
+    const light = typeof entry === 'string' ? entry : entry.light;
+    const dark = typeof entry === 'string' ? entry : entry.dark;
+    img.style.setProperty('--wm-src', 'url("' + light + '")');
+    img.style.setProperty('--wm-src-dark', 'url("' + dark + '")');
+  }
   // the warp runs on the stage, not on img: CSS applies `filter` before `mask`,
   // so filtering the masked span would only displace its flat --wm-ink fill and
   // leave the (unwarped) mask shape crisp. Filtering the parent displaces the
@@ -73,7 +78,10 @@
   if (!stage || !img || !disp || !turb) return;
 
   // preload so the mid-morph swap is instant (the warp hides any decode hitch anyway)
-  WORDMARKS.forEach((src) => { const p = new Image(); p.src = src; });
+  WORDMARKS.forEach((entry) => {
+    const urls = typeof entry === 'string' ? [entry] : [entry.light, entry.dark];
+    urls.forEach((src) => { const p = new Image(); p.src = src; });
+  });
 
   // Set the mobile fit vars for design i (synchronous: correct on first paint).
   function applyFill(i) {

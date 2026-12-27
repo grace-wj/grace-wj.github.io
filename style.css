@@ -409,6 +409,78 @@ ul.project-list li {
   gap: 0 0.7rem;
 }
 
+/* projects page: asymmetric 2-column hover-to-play video grid. */
+.project-video-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 1.5rem 0 0;
+}
+.project-bento-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+.project-bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.project-pair-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.project-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  text-decoration: none;
+}
+.project-tile.landscape {
+  aspect-ratio: 16 / 9;
+}
+.project-tile.portrait {
+  height: 100%;
+  min-height: 0;
+}
+.project-tile:hover {
+  background: var(--bg);
+  box-shadow: none;
+  outline: none;
+}
+.project-tile:focus-visible {
+  background: var(--bg);
+  box-shadow: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.project-tile .project-cover,
+.project-tile .project-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms ease, opacity 180ms ease;
+}
+.project-tile .project-video {
+  opacity: 0;
+  pointer-events: none;
+}
+.project-tile.is-playing .project-video {
+  opacity: 1;
+}
+.project-tile:hover .project-cover,
+.project-tile:hover .project-video {
+  transform: scale(1.012);
+}
+
 .more {
   font-family: var(--mono);
   font-size: 0.82rem;
@@ -1458,6 +1530,17 @@ article.sketchbook figure.diagram.step.narrow img {
   /* project rows stay flex (thumb + text); just tighten for phones */
   ul.project-list li { gap: 0.9rem; }
   .project-thumb { width: 6rem; }
+  .project-bento-row,
+  .project-pair-row {
+    grid-template-columns: 1fr;
+  }
+  .project-tile.portrait {
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-width: 18rem;
+    width: 100%;
+    margin: 0 auto;
+  }
   ul.book-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem 1.25rem;

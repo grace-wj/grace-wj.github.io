@@ -47,56 +47,177 @@
     things i've built — mostly interfaces for systems that don't naturally have one. agents, search results, ideas.
   </p>
 
-  <ul class="project-list" id="project-list">
-    <!-- rendered from ../projects.js -->
+  <div class="project-video-grid" id="project-grid">
+    <!-- video tiles rendered from ../projects.js -->
+  </div>
+
+  <ul class="project-list project-list-extras" id="project-extras">
+    <!-- non-video entries (e.g. books/pdfs) rendered from ../projects.js -->
   </ul>
 </main>
 
 <script src="../projects.js"></script>
 <script>
-  const projectList = document.getElementById('project-list');
-  // the thumbs are painted as masks; their SVGs were recolored in place (same
-  // filenames), so browsers holding the pre-recolor copy under GitHub Pages'
-  // max-age=600 mask the full old white rect until it expires. Bump THUMB_VER
-  // whenever a thumb SVG changes to force a fresh fetch (new URL = cache miss).
+  const projectGrid = document.getElementById('project-grid');
+  const projectExtras = document.getElementById('project-extras');
   const THUMB_VER = '2';
-  for (const p of (window.PROJECTS || [])) {
-    const li = document.createElement('li');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hoverCapable = window.matchMedia('(hover: hover)').matches;
 
-    const thumbLink = document.createElement('a');
-    thumbLink.className = 'project-thumb';
-    thumbLink.href = p.url || '#';
-    thumbLink.setAttribute('aria-hidden', 'true');
-    thumbLink.tabIndex = -1;
-    const thumbFill = document.createElement('span');
-    thumbFill.className = 'thumb-fill';
-    if (p.thumb) {
-      const sep = p.thumb.indexOf('?') === -1 ? '?' : '&';
-      thumbFill.style.setProperty('--thumb-src', 'url("' + p.thumb + sep + 'v=' + THUMB_VER + '")');
+  const projects = window.PROJECTS || [];
+  const portraits = [];
+  const landscapes = [];
+  const extras = [];
+
+  for (const p of projects) {
+    if (p.preview) {
+      if (p.orientation === 'portrait') portraits.push(p);
+      else landscapes.push(p);
+    } else {
+      extras.push(p);
     }
-    thumbLink.appendChild(thumbFill);
-    li.appendChild(thumbLink);
+  }
 
-    const text = document.createElement('div');
-    text.className = 'project-meta';
-    const top = document.createElement('div');
-    top.className = 'project-meta-top';
-    const year = document.createElement('span');
-    year.className = 'year';
-    year.textContent = p.year || '';
-    top.appendChild(year);
+  function makeVideoTile(p, extraClass) {
     const a = document.createElement('a');
+    a.className = 'project-tile' + (extraClass ? ' ' + extraClass : '');
     a.href = p.url || '#';
-    a.textContent = p.name;
-    top.appendChild(a);
-    text.appendChild(top);
-    const desc = document.createElement('span');
-    desc.className = 'desc';
-    desc.textContent = p.description || '';
-    text.appendChild(desc);
-    li.appendChild(text);
+    const label = [p.name, p.year ? '(' + p.year + ')' : '', p.description ? '— ' + p.description : '']
+      .filter(Boolean).join(' ');
+    a.setAttribute('aria-label', label);
 
-    projectList.appendChild(li);
+    const img = document.createElement('img');
+    img.className = 'project-cover';
+    img.src = p.cover || '';
+    img.alt = '';
+    img.loading = 'lazy';
+    a.appendChild(img);
+
+    const video = document.createElement('video');
+    video.className = 'project-video';
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.setAttribute('aria-hidden', 'true');
+    const src = document.createElement('source');
+    src.src = p.preview;
+    src.type = 'video/mp4';
+    video.appendChild(src);
+    a.appendChild(video);
+
+    if (!reduceMotion) {
+      let wantPlay = false;
+
+      const start = () => {
+        wantPlay = true;
+        if (video.preload === 'none') video.preload = 'auto';
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            if (wantPlay) a.classList.add('is-playing');
+          }).catch(() => {});
+        } else {
+          a.classList.add('is-playing');
+        }
+      };
+
+      const stop = () => {
+        wantPlay = false;
+        a.classList.remove('is-playing');
+        video.pause();
+      };
+
+      a.addEventListener('mouseenter', start);
+      a.addEventListener('mouseleave', stop);
+      a.addEventListener('focusin', start);
+      a.addEventListener('focusout', stop);
+      a._startPreview = start;
+      a._stopPreview = stop;
+    }
+
+    return a;
+  }
+
+  // Pair each portrait demo with two stacked landscape demos so their heights match.
+  let lIdx = 0;
+  for (const portrait of portraits) {
+    const row = document.createElement('div');
+    row.className = 'project-bento-row';
+
+    const stack = document.createElement('div');
+    stack.className = 'project-bento-stack';
+    for (let i = 0; i < 2 && lIdx < landscapes.length; i++, lIdx++) {
+      stack.appendChild(makeVideoTile(landscapes[lIdx], 'landscape'));
+    }
+    row.appendChild(stack);
+    row.appendChild(makeVideoTile(portrait, 'portrait'));
+    projectGrid.appendChild(row);
+  }
+
+  // Render remaining landscape demos in a standard 2-column grid.
+  if (lIdx < landscapes.length) {
+    const pairRow = document.createElement('div');
+    pairRow.className = 'project-pair-row';
+    for (; lIdx < landscapes.length; lIdx++) {
+      pairRow.appendChild(makeVideoTile(landscapes[lIdx], 'landscape'));
+    }
+    projectGrid.appendChild(pairRow);
+  }
+
+  // On touch-only devices, gently play whichever tile is centered in the viewport.
+  if (!hoverCapable && !reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) entry.target._startPreview && entry.target._startPreview();
+        else entry.target._stopPreview && entry.target._stopPreview();
+      }
+    }, { threshold: 0.6 });
+    projectGrid.querySelectorAll('.project-tile').forEach((tile) => io.observe(tile));
+  }
+
+  // Render non-video projects (e.g. Great Ideas) as single-row items below the grid.
+  if (extras.length === 0) {
+    projectExtras.hidden = true;
+  } else {
+    for (const p of extras) {
+      const li = document.createElement('li');
+
+      const thumbLink = document.createElement('a');
+      thumbLink.className = 'project-thumb';
+      thumbLink.href = p.url || '#';
+      thumbLink.setAttribute('aria-hidden', 'true');
+      thumbLink.tabIndex = -1;
+      const thumbFill = document.createElement('span');
+      thumbFill.className = 'thumb-fill';
+      if (p.thumb) {
+        const sep = p.thumb.indexOf('?') === -1 ? '?' : '&';
+        thumbFill.style.setProperty('--thumb-src', 'url("' + p.thumb + sep + 'v=' + THUMB_VER + '")');
+      }
+      thumbLink.appendChild(thumbFill);
+      li.appendChild(thumbLink);
+
+      const text = document.createElement('div');
+      text.className = 'project-meta';
+      const top = document.createElement('div');
+      top.className = 'project-meta-top';
+      const year = document.createElement('span');
+      year.className = 'year';
+      year.textContent = p.year || '';
+      top.appendChild(year);
+      const a = document.createElement('a');
+      a.href = p.url || '#';
+      a.textContent = p.name;
+      top.appendChild(a);
+      text.appendChild(top);
+      const desc = document.createElement('span');
+      desc.className = 'desc';
+      desc.textContent = p.description || '';
+      text.appendChild(desc);
+      li.appendChild(text);
+
+      projectExtras.appendChild(li);
+    }
   }
 </script>
 <script src="/footer.js"></script>

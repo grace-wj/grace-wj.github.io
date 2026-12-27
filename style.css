@@ -1509,6 +1509,11 @@ article.sketchbook figure.diagram.step.narrow img {
   margin-left: auto;
   margin-right: auto;
 }
+/* pair vertical drawings proportionally by aspect ratio so both edges align flush without cropping. */
+article.sketchbook figure.case.two {
+  grid-template-columns: var(--pair-cols, 1fr 1fr);
+  align-items: start;
+}
 
 /* narrow screens: shrink mono metadata column, let nav wrap. */
 @media (max-width: 640px) {
@@ -1572,6 +1577,7 @@ article.sketchbook figure.diagram.step.narrow img {
 
   ul.design-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
   article figure.case.two,
+  article.sketchbook figure.case.two,
   article figure.case.three { grid-template-columns: 1fr; }
   article figure.diagram.step { grid-template-columns: 1fr; gap: 0.75rem; }
   article figure.diagram.step figcaption { text-align: center; }

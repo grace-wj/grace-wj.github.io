@@ -1,4 +1,4 @@
-// Homepage masthead: a hand-lettered "grace juan" wordmark that morphs between
+// Homepage masthead: a hand-lettered "gray juan" wordmark that morphs between
 // designs on click/tap via an SVG displacement ("warp") transition.
 //
 // Affordances that it's clickable — all warp-based, no extra chrome:
@@ -7,28 +7,26 @@
 //     still get the "this is alive" hint.
 // Every effect respects prefers-reduced-motion.
 //
-// Adding a new design: give it the same viewBox as the others ("0 0 1795 1311")
+// Adding a new design: give it the same viewBox as the others ("0 0 1719 1121")
 // so it stays aligned, then add its path to WORDMARKS below. (Source art is
 // hand-lettered at 2160x1620, cropped to the shared union box, traced to SVG.)
 (function () {
   const WORDMARKS = [
-    '/wordmarks/wordmark-1.svg',
-    '/wordmarks/wordmark-2.svg',
-    '/wordmarks/wordmark-3.svg',
-    '/wordmarks/wordmark-4.svg',
-    '/wordmarks/wordmark-5.svg',
-    '/wordmarks/wordmark-6.svg',
-    '/wordmarks/wordmark-7.svg',
-    '/wordmarks/wordmark-8.svg',
+    '/wordmarks/wordmark-1.svg?v=2',
+    '/wordmarks/wordmark-2.svg?v=2',
+    '/wordmarks/wordmark-3.svg?v=2',
+    '/wordmarks/wordmark-4.svg?v=2',
+    '/wordmarks/wordmark-5.svg?v=2',
+    '/wordmarks/wordmark-6.svg?v=2',
   ];
 
   // Mobile-only fit correction (consumed ONLY by the max-width:820px rule in
   // style.css; desktop computes transform:none, so its layout is untouched).
-  // Each design sits differently inside the shared 0 0 1795 1311 viewBox, leaving
-  // uneven top/left whitespace — invisible at desktop size, glaring full-bleed on
-  // mobile. These per-design constants scale + shift the art tight into the
-  // top-left so it fills the width. They're static geometry, so they're hardcoded
-  // (not measured at runtime) — correct on first paint, no extra fetch, no race.
+  // Each design sits slightly differently inside the shared 0 0 1719 1121 viewBox,
+  // leaving small top/left margins. These per-design constants scale + shift the
+  // art tight into the top-left so it fills the width. They're static geometry,
+  // so they're hardcoded (not measured at runtime) — correct on first paint, no
+  // extra fetch, no race.
   //   s = viewBox.width / contentBBox.width    (scale to fill width)
   //   x = -contentBBox.x / viewBox.width  (%)  (pull the left gap off the edge)
   //   y = -contentBBox.y / viewBox.height (%)  (pull the top gap off the edge)
@@ -41,14 +39,12 @@
   //     console.log({s:+(v.width/b.width).toFixed(4),x:+(-b.x/v.width*100).toFixed(2),
   //     y:+(-b.y/v.height*100).toFixed(2)});});
   const FILLS = [
-    { s: 1.0144, x: -0.92,  y: -3.60  },
-    { s: 1.0939, x: -8.05,  y: -15.43 },
-    { s: 1.0717, x: -6.02,  y: -11.21 },
-    { s: 1.0872, x: -7.72,  y: -13.70 },
-    { s: 1.1108, x: -5.07,  y: -12.05 },
-    { s: 1.0813, x: -3.79,  y: -11.44 },
-    { s: 1.0596, x: -2.90,  y: -10.53 },
-    { s: 1.0781, x: -3.62,  y: -11.21 },
+    { s: 1.0024, x: -0.13, y: -0.72 },
+    { s: 1.0122, x: -0.73, y: -1.44 },
+    { s: 1.0040, x: -0.25, y: -1.09 },
+    { s: 1.0034, x: -0.11, y: -0.49 },
+    { s: 1.0027, x: -0.03, y: -0.06 },
+    { s: 1.0042, x: -0.20, y: -0.57 },
   ];
 
   const DURATION = 700;        // ms, full morph (out + in)

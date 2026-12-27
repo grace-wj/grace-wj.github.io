@@ -675,6 +675,10 @@ nav.tag-filter a:hover {
   -webkit-mask: var(--wm-src) center / contain no-repeat;
   mask: var(--wm-src) center / contain no-repeat;
 }
+:root:is([data-theme="serika"], [data-theme="dracula"], [data-theme="nord"], [data-theme="moonlight"]) .masthead #masthead-img {
+  -webkit-mask-image: var(--wm-src-dark, var(--wm-src));
+  mask-image: var(--wm-src-dark, var(--wm-src));
+}
 
 /* Below ~820px the content column stops being full-width, so the two-column hero
    would crush the bio and the left nudge would run off-screen. Stack instead:

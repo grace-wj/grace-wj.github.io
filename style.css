@@ -630,7 +630,7 @@ nav.tag-filter a:hover {
 .wm-hint-arrow svg {
   position: absolute;
   right: 0;
-  bottom: 0.25rem;
+  bottom: calc(0.5ex - 0.5rem / 18);  /* line centered on the lowercase letters */
   width: calc(13rem / 18);      /* 13x37px at the 18px root size */
   height: calc(37rem / 18);
   overflow: visible;

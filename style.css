@@ -602,30 +602,52 @@ nav.tag-filter a:hover {
   gap: 1rem;
   margin: 2.35rem 0 0;
 }
-/* hint under the wordmark; clicking it morphs the wordmark too (see wordmark.js) */
+/* hint under the wordmark; clicking it morphs the wordmark too (see wordmark.js).
+   same width as .masthead, so the arrow ends at the wordmark's right edge */
 .wm-hint {
-  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  width: 64%;
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--muted);
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 .wm-hint:hover { color: var(--fg); }
-/* runs right from the text's midline, then turns up toward the wordmark */
+/* 1px hairline like the section rules: runs right from the text's midline, then
+   turns up toward the wordmark */
 .wm-hint-arrow {
+  position: relative;
+  flex: 1;
+}
+.wm-hint-arrow::before {
+  content: "";
   position: absolute;
-  left: calc(100% + 0.3rem);
-  bottom: 0.35rem;
-  width: 2.75rem;
-  height: 2.875rem;
-  overflow: visible;
+  left: 0;
+  right: 6px;                   /* centers the stem under the 13px arrowhead */
+  bottom: 0.25rem;
+  height: 2.4rem;
+  box-sizing: border-box;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 5px;
+}
+.wm-hint-arrow svg {
+  position: absolute;
+  right: 0;
+  bottom: calc(2.65rem - 7px);
+  width: 13px;
+  height: 8px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -706,7 +728,7 @@ nav.tag-filter a:hover {
   .hero-row, .wm-colophon-row { display: contents; }
   /* only the (non-focusable) hint moves up under the wordmark so its arrow points
      at it; the theme toggle stays below the bio to match the tab order */
-  .wm-hint { order: 1; align-self: flex-start; margin-top: 1.5rem; }
+  .wm-hint { order: 1; width: 100%; margin-top: 1.5rem; }
   .hero-text { order: 2; flex: none; }
   .theme-toggle { order: 3; align-self: flex-end; margin-top: 0.85rem; }
   .masthead { width: 100%; --wm-x: 0rem; --wm-y: 0rem; }   /* no shift when stacked */

@@ -782,6 +782,10 @@ nav.tag-filter a:hover {
   margin: 0 0 1.5rem;
   max-width: 36rem;
 }
+.home .lead .lead-sub {
+  display: block;
+  margin-top: 0.65em;
+}
 .home .links {
   font-family: var(--mono);
   font-size: 0.78rem;

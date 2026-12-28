@@ -602,7 +602,7 @@ nav.tag-filter a:hover {
   gap: 1rem;
   margin: 2.35rem 0 0;
 }
-/* hint under the wordmark; clicking it morphs the wordmark too (see wordmark.js).
+/* hint under the wordmark; a plain label, only the wordmark itself is clickable.
    same width as .masthead, so the arrow tracks the wordmark's right edge */
 .wm-hint {
   --wm-arrow-inset: 24px;       /* gap between the arrow and the wordmark's right edge */
@@ -617,12 +617,7 @@ nav.tag-filter a:hover {
   letter-spacing: 0.04em;
   color: var(--muted);
   white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
-.wm-hint:hover { color: var(--fg); }
 /* 1px hairline matching .home-teaser-head's rule: runs right from the text's midline, then
    turns up toward the wordmark */
 .wm-hint-arrow {
@@ -636,7 +631,7 @@ nav.tag-filter a:hover {
   left: 0;
   right: 6px;                   /* centers the stem under the 13px arrowhead */
   bottom: 0.25rem;
-  height: 2.4rem;
+  height: 2rem;
   box-sizing: border-box;
   border: solid currentColor;
   border-width: 0 1px 1px 0;
@@ -645,11 +640,11 @@ nav.tag-filter a:hover {
 .wm-hint-arrow svg {
   position: absolute;
   right: 0;
-  bottom: calc(2.65rem - 7px);
+  bottom: calc(2.25rem - 7px);
   width: 13px;
   height: 8px;
   fill: none;
-  stroke: currentColor;
+  stroke: color-mix(in srgb, var(--rule), var(--muted) 35%);   /* a touch stronger than the line */
   stroke-width: 1;
   stroke-linecap: round;
   stroke-linejoin: round;

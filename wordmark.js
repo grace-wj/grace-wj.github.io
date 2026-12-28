@@ -217,8 +217,6 @@
 
   // <button> handles Enter/Space natively (fires click), so a click listener suffices.
   stage.addEventListener('click', morph);
-  const hint = document.getElementById('wm-hint');
-  if (hint) hint.addEventListener('click', morph);
   stage.addEventListener('mouseenter', () => setHover(true));
   stage.addEventListener('mouseleave', () => setHover(false));
   stage.addEventListener('focus', () => setHover(true));

@@ -603,13 +603,15 @@ nav.tag-filter a:hover {
   margin: 2.35rem 0 0;
 }
 /* hint under the wordmark; clicking it morphs the wordmark too (see wordmark.js).
-   same width as .masthead, so the arrow ends at the wordmark's right edge */
+   same width as .masthead, so the arrow tracks the wordmark's right edge */
 .wm-hint {
+  --wm-arrow-inset: 24px;       /* gap between the arrow and the wordmark's right edge */
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
   box-sizing: border-box;
   width: 64%;
+  padding-right: var(--wm-arrow-inset);
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
@@ -621,11 +623,12 @@ nav.tag-filter a:hover {
   -webkit-tap-highlight-color: transparent;
 }
 .wm-hint:hover { color: var(--fg); }
-/* 1px hairline like the section rules: runs right from the text's midline, then
+/* 1px hairline matching .home-teaser-head's rule: runs right from the text's midline, then
    turns up toward the wordmark */
 .wm-hint-arrow {
   position: relative;
   flex: 1;
+  color: var(--rule);
 }
 .wm-hint-arrow::before {
   content: "";

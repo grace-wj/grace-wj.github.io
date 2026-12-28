@@ -73,6 +73,159 @@
   </figure>
 
 </article>
+<script>
+(function () {
+  const imgs = document.querySelectorAll('article.sketchbook figure img');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = null;
+
+  function targetBox(img, rect) {
+    const pad = window.innerWidth <= 640 ? 16 : 32;
+    const natW = img.naturalWidth || rect.width;
+    const natH = img.naturalHeight || rect.height;
+    const ratio = natW / natH;
+    const maxW = window.innerWidth - pad * 2;
+    const maxH = window.innerHeight - pad * 2;
+    let w, h;
+    if (maxW / maxH > ratio) {
+      h = maxH;
+      w = h * ratio;
+    } else {
+      w = maxW;
+      h = w / ratio;
+    }
+    return {
+      left: (window.innerWidth - w) / 2,
+      top: (window.innerHeight - h) / 2,
+      width: w,
+      height: h,
+    };
+  }
+
+  function flipTransform(rect, box) {
+    const dx = (rect.left + rect.width / 2) - (box.left + box.width / 2);
+    const dy = (rect.top + rect.height / 2) - (box.top + box.height / 2);
+    const scale = rect.width / box.width;
+    return `translate(${dx}px, ${dy}px) scale(${scale})`;
+  }
+
+  function open(img) {
+    if (active) return;
+    const rect = img.getBoundingClientRect();
+    const box = targetBox(img, rect);
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'zoom-backdrop';
+
+    const clone = document.createElement('img');
+    clone.className = 'zoom-clone';
+    clone.src = img.currentSrc || img.src;
+    clone.alt = img.alt;
+    clone.style.left = box.left + 'px';
+    clone.style.top = box.top + 'px';
+    clone.style.width = box.width + 'px';
+    clone.style.height = box.height + 'px';
+    clone.style.transform = flipTransform(rect, box);
+
+    img.style.visibility = 'hidden';
+    document.body.appendChild(backdrop);
+    document.body.appendChild(clone);
+
+    const startScrollY = window.scrollY;
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const onScroll = () => { if (Math.abs(window.scrollY - startScrollY) > 40) close(); };
+    const onResize = () => close();
+
+    active = { img, backdrop, clone, box, closing: false, magnified: false, onKey, onScroll, onResize };
+
+    backdrop.addEventListener('click', close);
+    clone.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMagnify(e);
+    });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+
+    // force layout so initial transform applies before animating to center
+    clone.getBoundingClientRect();
+    backdrop.classList.add('is-open');
+    clone.style.transform = 'translate(0px, 0px) scale(1)';
+  }
+
+  function toggleMagnify(e) {
+    if (!active || active.closing) return;
+    const { clone, box } = active;
+    if (active.magnified) {
+      active.magnified = false;
+      clone.classList.remove('is-magnified');
+      clone.style.transform = 'translate(0px, 0px) scale(1)';
+      return;
+    }
+    const zoom = 2;
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    // shift toward the clicked point, clamped so edges stay within the viewport
+    let tx = (cx - e.clientX) * (zoom - 1);
+    let ty = (cy - e.clientY) * (zoom - 1);
+    const maxTx = Math.max(0, (box.width * zoom - window.innerWidth) / 2 + 24);
+    const maxTy = Math.max(0, (box.height * zoom - window.innerHeight) / 2 + 24);
+    tx = Math.max(-maxTx, Math.min(maxTx, tx));
+    ty = Math.max(-maxTy, Math.min(maxTy, ty));
+
+    active.magnified = true;
+    clone.classList.add('is-magnified');
+    clone.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
+  }
+
+  function close() {
+    if (!active || active.closing) return;
+    active.closing = true;
+    const { img, backdrop, clone, box, onKey, onScroll, onResize } = active;
+    clone.classList.remove('is-magnified');
+
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
+
+    const cleanup = () => {
+      img.style.visibility = '';
+      backdrop.remove();
+      clone.remove();
+      active = null;
+    };
+
+    if (reducedMotion) {
+      cleanup();
+      return;
+    }
+
+    const rect = img.getBoundingClientRect();
+    backdrop.classList.remove('is-open');
+    clone.style.transform = flipTransform(rect, box);
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+    };
+    clone.addEventListener('transitionend', finish, { once: true });
+    setTimeout(finish, 340);
+  }
+
+  imgs.forEach((img) => {
+    img.tabIndex = 0;
+    img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open(img);
+      }
+    });
+  });
+})();
+</script>
 <script src="/footer.js"></script>
 
 </body>

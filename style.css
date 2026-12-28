@@ -87,9 +87,10 @@ body { transition: background-color 200ms ease, color 200ms ease; }
 
 /* page-wide type scale. everything sized in rem keys off this, so bumping it
    scales the whole site uniformly (column width, headings, body, lists, spacing).
-   the nav is pinned in px (see .site-nav a) so it stays put. reset to 16px on
-   narrow screens (see the mobile media query) to preserve the tuned phone layout. */
-html { font-size: 17.75px; }
+   holds at 17.75px up through ~1550px laptops and scales smoothly up to 20px on
+   27"+ monitors. the nav is pinned in px (see .site-nav a) so it stays put.
+   reset to 16px on narrow screens (see the mobile media query). */
+html { font-size: clamp(17.75px, 14.25px + 0.225vw, 20px); }
 
 /* persistent site header — sticky band, logo mark + bold serif caps nav. */
 .site-header {

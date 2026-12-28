@@ -257,5 +257,15 @@
   stage.addEventListener('focus', () => setHover(true));
   stage.addEventListener('blur', () => setHover(false));
 
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    const latest = loadSavedIndex();
+    if (latest !== null && latest !== cur) {
+      cur = latest;
+      setSrc(WORDMARKS[cur]);
+      applyFill(cur);
+    }
+  });
+
   if (!reduce.matches) setTimeout(teaseOnce, TEASE_DELAY);
 })();

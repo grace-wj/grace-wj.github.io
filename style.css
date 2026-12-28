@@ -469,6 +469,7 @@ ul.project-list li {
 }
 .project-tile.square {
   aspect-ratio: 1 / 1;
+  border: 0;
 }
 .project-tile.portrait {
   height: 100%;

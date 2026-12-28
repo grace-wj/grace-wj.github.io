@@ -92,7 +92,41 @@
     img.style.setProperty('--wm-fill-y', f.y + '%');
   }
 
-  let cur = Math.floor(Math.random() * WORDMARKS.length);   // random design on load
+  const STORAGE_KEY = 'wm-index';
+
+  function loadSavedIndex() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (raw === null) return null;
+      const n = parseInt(raw, 10);
+      return Number.isInteger(n) && n >= 0 && n < WORDMARKS.length ? n : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveIndex(i) {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, String(i));
+    } catch (_) {}
+  }
+
+  function isReload() {
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    return !!(nav && nav.type === 'reload');
+  }
+
+  const saved = loadSavedIndex();
+  let cur;
+  if (saved !== null && !isReload()) {
+    cur = saved;
+  } else {
+    cur = Math.floor(Math.random() * WORDMARKS.length);
+    if (saved !== null && WORDMARKS.length > 1 && cur === saved) {
+      cur = (cur + 1) % WORDMARKS.length;
+    }
+    saveIndex(cur);
+  }
   setSrc(WORDMARKS[cur]);
   applyFill(cur);
 
@@ -146,6 +180,7 @@
     if (animating || WORDMARKS.length < 2) return;
     animating = true;
     const to = pickNext();
+    saveIndex(to);
 
     // reduced-motion: skip the warp, do a quick clean crossfade
     if (reduce.matches) {

@@ -8,7 +8,7 @@ window.PROJECTS = [
     name: "aperture",
     url: "/projects/aperture.html",
     year: "2026",
-    description: "a visual debugger for ai agent traces — drop in a run and see its shape as a tree and timeline, then replay it step by step. vite + react, three.js, zustand, zod. no backend.",
+    description: "a visual debugger for ai agent traces. drop in a run and see its shape as a tree and timeline, then replay it step by step. vite + react, three.js, zustand, zod. no backend.",
     thumb: "/projects/thumbs/aperture.svg",
     preview: "/projects/previews/aperture-preview.mp4",
     cover: "/projects/previews/aperture-cover.jpg"
@@ -17,7 +17,7 @@ window.PROJECTS = [
     name: "texting claude",
     url: "/projects/claude-bot.html",
     year: "2026",
-    description: "a coding agent you text on telegram — describe a task and it works on real github repos, opening pull requests. typescript, claude agent sdk, self-hosted on a hardened vps.",
+    description: "a coding agent you text on telegram. describe a task and it works on real github repos, opening pull requests. typescript, claude agent sdk, self-hosted on a hardened vps.",
     thumb: "/projects/thumbs/claude-bot.svg",
     preview: "/projects/previews/claude-bot-preview.mp4",
     cover: "/projects/previews/claude-bot-cover.jpg",
@@ -54,7 +54,7 @@ window.PROJECTS = [
     name: "Sketchbook",
     url: "/projects/sketchbook.html",
     year: "",
-    description: "Traditional drawing — graphite and ballpoint studies from observation.",
+    description: "Traditional drawing, graphite and ballpoint studies from observation.",
     cover: "/projects/img/sketchbook-thumb.jpg",
     orientation: "square"
   },
@@ -62,7 +62,7 @@ window.PROJECTS = [
     name: "Codeology Merch",
     url: "/projects/codeology-merch.html",
     year: "2022",
-    description: "Internal merch — single-color illustration on tees and hoodies.",
+    description: "Internal merch, single-color illustration on tees and hoodies.",
     cover: "/projects/img/codeology-merch-thumb.jpg",
     orientation: "square"
   },
@@ -70,7 +70,7 @@ window.PROJECTS = [
     name: "Garb Hoodie SP23",
     url: "/projects/garb-hoodie.html",
     year: "2023",
-    description: "Member merch — custom typography in cyber-sigilism and neo-tribal forms.",
+    description: "Member merch, custom typography in cyber-sigilism and neo-tribal forms.",
     cover: "/projects/img/garb-hoodie-thumb.jpg",
     orientation: "square"
   },
@@ -86,7 +86,7 @@ window.PROJECTS = [
     name: "Codeology Recruitment Campaign",
     url: "/projects/codeology-recruitment.html",
     year: "2023",
-    description: "Recruitment promo set — flyers and social posts. 420 applications (a club record).",
+    description: "Recruitment promo set, flyers and social posts. 420 applications (a club record).",
     cover: "/projects/img/codeology-recruitment-thumb.jpg",
     orientation: "square"
   },

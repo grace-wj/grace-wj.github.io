@@ -190,9 +190,10 @@
     const pairRow = document.createElement('div');
     pairRow.className = 'project-pair-row';
     for (let i = 0; i < 2 && lIdx < landscapes.length; i++, lIdx++) {
-      pairRow.appendChild(makeVideoTile(landscapes[lIdx], 'landscape'));
+      pairRow.appendChild(makeVideoTile(landscapes[lIdx], 'landscape', isFirstRow));
     }
     projectGrid.appendChild(pairRow);
+    isFirstRow = false;
     appendSquareRow();
   }
 

@@ -33,10 +33,13 @@
   <div class="site-header-inner">
     <nav class="site-nav" aria-label="primary">
       <a href="/">Home</a>
+      <svg class="nav-diamond" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0L8 4L4 8L0 4Z"/></svg>
       <a href="/posts/">Writing</a>
+      <svg class="nav-diamond" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0L8 4L4 8L0 4Z"/></svg>
       <a href="/projects/" aria-current="page">Projects</a>
-      <a href="/design/">Design</a>
+      <svg class="nav-diamond" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0L8 4L4 8L0 4Z"/></svg>
       <a href="/reading/">Reading</a>
+      <svg class="nav-diamond" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0L8 4L4 8L0 4Z"/></svg>
       <a href="/quotes/">Quotes</a>
     </nav>
   </div>
@@ -57,11 +60,33 @@
   const projects = window.PROJECTS || [];
   const portraits = [];
   const landscapes = [];
+  const squares = [];
 
   for (const p of projects) {
-    if (!p.preview) continue;
-    if (p.orientation === 'portrait') portraits.push(p);
-    else landscapes.push(p);
+    if (p.orientation === 'square' && p.cover) {
+      squares.push(p);
+    } else if (p.preview) {
+      if (p.orientation === 'portrait') portraits.push(p);
+      else landscapes.push(p);
+    }
+  }
+
+  function makeSquareTile(p) {
+    const a = document.createElement('a');
+    a.className = 'project-tile square';
+    a.href = p.url || '#';
+    const label = [p.name, p.year ? '(' + p.year + ')' : '', p.description ? '— ' + p.description : '']
+      .filter(Boolean).join(' ');
+    a.setAttribute('aria-label', label);
+
+    const img = document.createElement('img');
+    img.className = 'project-cover';
+    img.src = p.cover || '';
+    img.alt = p.name || '';
+    img.loading = 'lazy';
+    a.appendChild(img);
+
+    return a;
   }
 
   function makeVideoTile(p, extraClass) {
@@ -125,8 +150,21 @@
     return a;
   }
 
-  // Pair each portrait demo with two stacked landscape demos so their heights match.
+  // Interleave video rows (bento / 2-up pairs) with 3-up square thumbnail rows.
   let lIdx = 0;
+  let sIdx = 0;
+
+  function appendSquareRow() {
+    if (sIdx >= squares.length) return;
+    const trioRow = document.createElement('div');
+    trioRow.className = 'project-trio-row';
+    for (let i = 0; i < 3 && sIdx < squares.length; i++, sIdx++) {
+      trioRow.appendChild(makeSquareTile(squares[sIdx]));
+    }
+    projectGrid.appendChild(trioRow);
+  }
+
+  // Pair each portrait demo with two stacked landscape demos so their heights match.
   for (const portrait of portraits) {
     const row = document.createElement('div');
     row.className = 'project-bento-row';
@@ -139,16 +177,22 @@
     row.appendChild(stack);
     row.appendChild(makeVideoTile(portrait, 'portrait'));
     projectGrid.appendChild(row);
+    appendSquareRow();
   }
 
-  // Render remaining landscape demos in a standard 2-column grid.
-  if (lIdx < landscapes.length) {
+  // Render remaining landscape demos in 2-column rows, interleaved with 3-up square rows.
+  while (lIdx < landscapes.length) {
     const pairRow = document.createElement('div');
     pairRow.className = 'project-pair-row';
-    for (; lIdx < landscapes.length; lIdx++) {
+    for (let i = 0; i < 2 && lIdx < landscapes.length; i++, lIdx++) {
       pairRow.appendChild(makeVideoTile(landscapes[lIdx], 'landscape'));
     }
     projectGrid.appendChild(pairRow);
+    appendSquareRow();
+  }
+
+  while (sIdx < squares.length) {
+    appendSquareRow();
   }
 
   // On touch-only devices, play only the single most-visible tile in the viewport.
@@ -173,7 +217,9 @@
         if (activeTile && activeTile._startPreview) activeTile._startPreview();
       }
     }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
-    projectGrid.querySelectorAll('.project-tile').forEach((tile) => io.observe(tile));
+    projectGrid.querySelectorAll('.project-tile').forEach((tile) => {
+      if (tile._startPreview) io.observe(tile);
+    });
   }
 </script>
 <script src="/footer.js"></script>

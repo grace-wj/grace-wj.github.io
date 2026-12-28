@@ -1,7 +1,7 @@
-// add/remove/edit projects here. they render on the home page in this order.
+// add/remove/edit projects here. the top 3 render on the home page; /projects/ renders all of them.
 // fields: name (required), url, year, description (one-liner), thumb (fallback row icon),
 //         preview (short muted mp4 loop for /projects/ grid), cover (static cover image),
-//         orientation ("portrait" for vertical demos; defaults to landscape).
+//         orientation ("portrait" for vertical demos, "square" for 3-up square tiles; defaults to landscape).
 
 window.PROJECTS = [
   {
@@ -49,6 +49,54 @@ window.PROJECTS = [
     thumb: "/projects/thumbs/jay-zam.svg",
     preview: "/projects/previews/jay-zam-preview.mp4",
     cover: "/projects/previews/jay-zam-cover.jpg"
+  },
+  {
+    name: "Sketchbook",
+    url: "/projects/sketchbook.html",
+    year: "",
+    description: "Traditional drawing — graphite and ballpoint studies from observation.",
+    cover: "/projects/img/sketchbook-thumb.jpg",
+    orientation: "square"
+  },
+  {
+    name: "Codeology Merch",
+    url: "/projects/codeology-merch.html",
+    year: "2022",
+    description: "Internal merch — single-color illustration on tees and hoodies.",
+    cover: "/projects/img/codeology-merch-thumb.jpg",
+    orientation: "square"
+  },
+  {
+    name: "Garb Hoodie SP23",
+    url: "/projects/garb-hoodie.html",
+    year: "2023",
+    description: "Member merch — custom typography in cyber-sigilism and neo-tribal forms.",
+    cover: "/projects/img/garb-hoodie-thumb.jpg",
+    orientation: "square"
+  },
+  {
+    name: "BARE Magazine Sticker",
+    url: "/projects/bare-sticker.html",
+    year: "2022",
+    description: "Graffiti-inspired sticker for guerrilla placement around campus.",
+    cover: "/projects/img/bare-sticker-thumb.png",
+    orientation: "square"
+  },
+  {
+    name: "Codeology Recruitment Campaign",
+    url: "/projects/codeology-recruitment.html",
+    year: "2023",
+    description: "Recruitment promo set — flyers and social posts. 420 applications (a club record).",
+    cover: "/projects/img/codeology-recruitment-thumb.jpg",
+    orientation: "square"
+  },
+  {
+    name: "Codeology × Industry",
+    url: "/projects/codeology-industry.html",
+    year: "2023",
+    description: "Event promo for industry partnership talks with Uber and Veeva.",
+    cover: "/projects/img/codeology-industry-thumb.jpg",
+    orientation: "square"
   },
   // {
   //   name: "project name",

@@ -143,6 +143,15 @@ html { font-size: 17.75px; }
   text-decoration: none;
   box-shadow: 0.15em 0 0 var(--fg), -0.15em 0 0 var(--fg);
 }
+.site-nav .nav-diamond {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  fill: currentColor;
+  color: var(--muted);
+  opacity: 0.75;
+  pointer-events: none;
+}
 
 /* persistent site footer — injected by footer.js. mirrors the header band:
    full-bleed hairline rule, content held to the same 46rem column. */
@@ -442,6 +451,11 @@ ul.project-list li {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
 }
+.project-trio-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
 .project-tile {
   position: relative;
   display: block;
@@ -452,6 +466,9 @@ ul.project-list li {
 }
 .project-tile.landscape {
   aspect-ratio: 16 / 9;
+}
+.project-tile.square {
+  aspect-ratio: 1 / 1;
 }
 .project-tile.portrait {
   height: 100%;
@@ -1354,58 +1371,7 @@ section.book-quotes blockquote cite {
   .single-line blockquote p { font-size: 1rem; }
 }
 
-/* ---- design archive + case studies ---- */
-
-ul.design-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem 1.25rem;
-}
-ul.design-grid li { display: block; }
-ul.design-grid a {
-  display: block;
-  text-decoration: none;
-  color: var(--fg);
-}
-ul.design-grid a:hover {
-  background: transparent;
-  box-shadow: none;
-}
-ul.design-grid a:hover .thumb {
-  opacity: 0.85;
-}
-ul.design-grid a:hover .title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-ul.design-grid .thumb {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  margin: 0 0 0.6rem;
-  transition: opacity 120ms ease;
-}
-ul.design-grid .title {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  line-height: 1.2;
-  font-weight: 400;
-  margin: 0.2rem 0 0.15rem;
-}
-ul.design-grid .meta {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
+/* ---- case studies ---- */
 
 /* case study body: borrow article styling, add image figures. */
 article .client {
@@ -1629,10 +1595,10 @@ article.sketchbook figure.case.two {
 
   .site-header { margin: 0 -1rem 2.25rem; padding: 0 1rem; }
   .site-header-inner { padding: 0.7rem 0; gap: 0.75rem 1.25rem; }
-  .site-nav { flex-wrap: wrap; gap: 1rem 1.1rem; justify-content: flex-start; }
+  .site-nav { flex-wrap: wrap; gap: 0.75rem 0.7rem; justify-content: flex-start; }
   .site-nav a { font-size: 1.15rem; letter-spacing: 0.02em; }
+  .site-nav .nav-diamond { width: 5px; height: 5px; }
 
-  ul.design-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
   article figure.case.two,
   article.sketchbook figure.case.two,
   article figure.case.three { grid-template-columns: 1fr; }

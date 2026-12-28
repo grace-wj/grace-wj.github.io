@@ -827,18 +827,22 @@ nav.tag-filter a:hover {
 /* "all → " sits beneath its list, quiet mono, nudged in line with the titles. */
 .home-all {
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
   display: inline-block;
   margin-top: 1.6rem;
 }
-.home-all:hover {
+.home-all:hover,
+.home-all:focus-visible {
   color: var(--fg);
   background: transparent;
   box-shadow: none;
   text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
 }
 
 ul.home-list {

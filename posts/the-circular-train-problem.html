@@ -37,7 +37,7 @@
   </header>
 
   <figure class="diagram hero">
-    <img src="img/circular-train/train-hero.png" alt="A vintage engraving of a steam locomotive pulling several passenger cars around a closed circular track." />
+    <img src="img/circular-train/train-hero.webp" alt="A vintage engraving of a steam locomotive pulling several passenger cars around a closed circular track." width="1107" height="517" decoding="async" />
   </figure>
 
   <blockquote>
@@ -64,23 +64,23 @@
   <p>Take some time to think of your own answer to this problem. There are multiple correct answers, but some are more efficient than others (by number of cars you must walk between). Try to find an optimal solution. When I was given the problem, it took me 30 minutes to come up with an answer that worked, but it was still relatively inefficient. I describe my algorithm below using this 8-car train as an example:</p>
 
   <figure class="diagram solo">
-    <img src="img/circular-train/setup.png" alt="An 8-car circular train with the START car at the bottom and a mix of lit and unlit lightbulbs around the circle." />
+    <img src="img/circular-train/setup.webp" alt="An 8-car circular train with the START car at the bottom and a mix of lit and unlit lightbulbs around the circle." width="839" height="829" loading="lazy" decoding="async" />
   </figure>
 
   <p>Incrementally turn each lightbulb to the right of your starting position on and each one to the left of your starting position off like so:</p>
 
   <figure class="diagram step">
-    <img src="img/circular-train/quad-step-1.png" alt="Walk one car right from START; that car's lightbulb is turned on." />
+    <img src="img/circular-train/quad-step-1.webp" alt="Walk one car right from START; that car's lightbulb is turned on." width="854" height="849" loading="lazy" decoding="async" />
     <figcaption>Walk 1 car to your right and turn that lightbulb on (if it&rsquo;s on already, leave it on).</figcaption>
   </figure>
 
   <figure class="diagram step">
-    <img src="img/circular-train/quad-step-2.png" alt="Walk two cars left from START; that car's lightbulb is turned off." />
+    <img src="img/circular-train/quad-step-2.webp" alt="Walk two cars left from START; that car's lightbulb is turned off." width="845" height="827" loading="lazy" decoding="async" />
     <figcaption>Walk 2 cars to your left and turn that lightbulb off.</figcaption>
   </figure>
 
   <figure class="diagram step">
-    <img src="img/circular-train/quad-step-3.png" alt="Walk three cars right from START; that car's lightbulb is turned on." />
+    <img src="img/circular-train/quad-step-3.webp" alt="Walk three cars right from START; that car's lightbulb is turned on." width="846" height="878" loading="lazy" decoding="async" />
     <figcaption>Walk 3 cars to your right and turn that lightbulb on.</figcaption>
   </figure>
 
@@ -92,9 +92,9 @@
   </ol>
 
   <figure class="diagram trio">
-    <img src="img/circular-train/quad-end-a.png" alt="End-state diagram: the walker has looped clockwise around the train and encounters a previously turned-on lightbulb." />
-    <img src="img/circular-train/quad-end-b.png" alt="End-state diagram: the walker has looped around and encounters a previously turned-off lightbulb marked with an X." />
-    <img src="img/circular-train/quad-end-c.png" alt="End-state diagram: the walker reaches the end condition, with one car flagged with an exclamation mark." />
+    <img src="img/circular-train/quad-end-a.webp" alt="End-state diagram: the walker has looped clockwise around the train and encounters a previously turned-on lightbulb." width="857" height="884" loading="lazy" decoding="async" />
+    <img src="img/circular-train/quad-end-b.webp" alt="End-state diagram: the walker has looped around and encounters a previously turned-off lightbulb marked with an X." width="856" height="832" loading="lazy" decoding="async" />
+    <img src="img/circular-train/quad-end-c.webp" alt="End-state diagram: the walker reaches the end condition, with one car flagged with an exclamation mark." width="846" height="978" loading="lazy" decoding="async" />
   </figure>
 
   <p>The number of cars you have to walk between before one of the end conditions occurs is given by <em>n(n + 1)/2 + n</em>, where <em>n</em> is the number of cars in the train. Thus, the distance you have to walk grows quadratically with <em>n</em>, and the algorithm&rsquo;s time complexity is O(n&sup2;).</p>
@@ -102,28 +102,28 @@
   <p>As mentioned before, it&rsquo;s possible to do better&mdash;here, I&rsquo;ll model the linear time algorithm given by Ben Tupper on the same 8-car train.</p>
 
   <figure class="diagram solo">
-    <img src="img/circular-train/setup.png" alt="The same 8-car circular train, reset to its initial randomized state for the linear algorithm." />
+    <img src="img/circular-train/setup.webp" alt="The same 8-car circular train, reset to its initial randomized state for the linear algorithm." width="839" height="829" loading="lazy" decoding="async" />
   </figure>
 
   <p>Choose a direction and walk a certain number of cars, turning each car&rsquo;s lightbulb on as you go. When you stop, turn the current car&rsquo;s lightbulb off, then turn around and walk back to your starting car. If you increment the number of cars you walk by 1, the algorithm proceeds like so:</p>
 
   <figure class="diagram step">
-    <img src="img/circular-train/linear-step-1.png" alt="Starting car's lightbulb is turned on; walker steps one car right and turns that lightbulb off, then walks back." />
+    <img src="img/circular-train/linear-step-1.webp" alt="Starting car's lightbulb is turned on; walker steps one car right and turns that lightbulb off, then walks back." width="868" height="881" loading="lazy" decoding="async" />
     <figcaption>Turn the starting car&rsquo;s lightbulb on. Walk 1 car to your right and turn that lightbulb off. Walk back to the starting car.</figcaption>
   </figure>
 
   <figure class="diagram step">
-    <img src="img/circular-train/linear-step-2.png" alt="Walker steps two cars right, lighting each as they go, turns the second off, then walks back." />
+    <img src="img/circular-train/linear-step-2.webp" alt="Walker steps two cars right, lighting each as they go, turns the second off, then walks back." width="852" height="834" loading="lazy" decoding="async" />
     <figcaption>Walk 2 cars to your right, turning each light on as you go, and turn that lightbulb off. Walk back to the starting car.</figcaption>
   </figure>
 
   <figure class="diagram step">
-    <img src="img/circular-train/linear-step-3.png" alt="Walker steps three cars right, lighting each as they go, turns the third off, then walks back." />
+    <img src="img/circular-train/linear-step-3.webp" alt="Walker steps three cars right, lighting each as they go, turns the third off, then walks back." width="856" height="873" loading="lazy" decoding="async" />
     <figcaption>Walk 3 cars to your right, turning each light on as you go, and turn that lightbulb off. Walk back to the starting car.</figcaption>
   </figure>
 
   <figure class="diagram step">
-    <img src="img/circular-train/linear-final.png" alt="Walker completes a full loop around the train, finds a turned-off lightbulb on the walk back, and stops." />
+    <img src="img/circular-train/linear-final.webp" alt="Walker completes a full loop around the train, finds a turned-off lightbulb on the walk back, and stops." width="860" height="851" loading="lazy" decoding="async" />
     <figcaption>Continue in the same manner until the end condition occurs: you encounter a turned-off lightbulb on your walk back.</figcaption>
   </figure>
 

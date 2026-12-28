@@ -84,12 +84,13 @@
     img.src = p.cover || '';
     img.alt = p.name || '';
     img.loading = 'lazy';
+    img.decoding = 'async';
     a.appendChild(img);
 
     return a;
   }
 
-  function makeVideoTile(p, extraClass) {
+  function makeVideoTile(p, extraClass, eager) {
     const a = document.createElement('a');
     a.className = 'project-tile' + (extraClass ? ' ' + extraClass : '');
     a.href = p.url || '#';
@@ -101,7 +102,9 @@
     img.className = 'project-cover';
     img.src = p.cover || '';
     img.alt = '';
-    img.loading = 'lazy';
+    img.loading = eager ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    if (eager) img.fetchPriority = 'high';
     a.appendChild(img);
 
     const video = document.createElement('video');
@@ -165,6 +168,7 @@
   }
 
   // Pair each portrait demo with two stacked landscape demos so their heights match.
+  let isFirstRow = true;
   for (const portrait of portraits) {
     const row = document.createElement('div');
     row.className = 'project-bento-row';
@@ -172,11 +176,12 @@
     const stack = document.createElement('div');
     stack.className = 'project-bento-stack';
     for (let i = 0; i < 2 && lIdx < landscapes.length; i++, lIdx++) {
-      stack.appendChild(makeVideoTile(landscapes[lIdx], 'landscape'));
+      stack.appendChild(makeVideoTile(landscapes[lIdx], 'landscape', isFirstRow));
     }
     row.appendChild(stack);
-    row.appendChild(makeVideoTile(portrait, 'portrait'));
+    row.appendChild(makeVideoTile(portrait, 'portrait', isFirstRow));
     projectGrid.appendChild(row);
+    isFirstRow = false;
     appendSquareRow();
   }
 

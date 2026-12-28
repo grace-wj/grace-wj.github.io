@@ -217,7 +217,9 @@
         if (activeTile && activeTile._startPreview) activeTile._startPreview();
       }
     }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
-    projectGrid.querySelectorAll('.project-tile').forEach((tile) => io.observe(tile));
+    projectGrid.querySelectorAll('.project-tile').forEach((tile) => {
+      if (tile._startPreview) io.observe(tile);
+    });
   }
 </script>
 <script src="/footer.js"></script>

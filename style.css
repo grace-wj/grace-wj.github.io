@@ -234,17 +234,16 @@ h1 {
   pointer-events: none;
 }
 
-h2 {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.1;
-  text-transform: none;
-  letter-spacing: -0.01em;
+/* The same quiet labels and hairlines frame each section of the site. */
+h2, nav.tag-filter, .surface-heading, .notfound .code {
+  font: 500 0.72rem/1.3 var(--mono);
+  text-transform: lowercase;
+  letter-spacing: 0.015em;
   color: var(--fg);
-  margin: 3rem 0 1.25rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid var(--fg);
+  margin: 2.5rem 0 1.25rem;
+  padding: 0 0 0.55rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
 }
 main > h2:first-child {
   margin-top: 0;
@@ -328,22 +327,21 @@ ul.post-list li {
   padding: 0.7rem 0;
 }
 
-/* writing entries carry a category tag; give it its own column so titles of any
-   length stay on one row and the tags line up in a tidy strip (instead of the
-   tag wrapping under a long title and making the rows ragged). */
+/* Match the homepage title and date edges, with context between them. */
 ul.post-list li {
-  /* fixed tag column (not auto) so tags align to one x across every row —
-     each <li> is its own grid, so an auto column would resolve per-row. */
-  grid-template-columns: 5.5rem minmax(0, 1.4fr) 5rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) 5rem minmax(0, 1fr) auto;
+}
+ul.post-list .date {
+  grid-column: 4;
+  grid-row: 1;
+  text-align: right;
+  min-width: 5rem;
 }
 ul.post-list .tags {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.4rem;
-}
-ul.post-list .tags a.tag {
-  margin-left: 0;
 }
 
 .title-block {
@@ -354,7 +352,7 @@ ul.post-list .tags a.tag {
   min-width: 0;
 }
 
-/* titles in lists — slightly larger serif at regular weight, with link underline. */
+/* List titles */
 ul.project-list li a:not(.tag),
 ul.post-list li a:not(.tag),
 ul.home-list li a,
@@ -506,18 +504,11 @@ ul.project-list li {
   margin-top: 1rem;
 }
 
-/* tag — small mono caps, no chrome. clickable to filter. */
 a.tag {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 400 0.72rem/1.3 var(--mono);
   color: var(--muted);
   text-decoration: none;
-  margin-left: 0.6rem;
   white-space: nowrap;
-  vertical-align: 0.08em;
 }
 a.tag:hover {
   color: var(--fg);
@@ -525,24 +516,15 @@ a.tag:hover {
   box-shadow: none;
 }
 
-/* filter row at top of archive — styled like an h2 section header. */
 nav.tag-filter {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  margin: 0 0 1.25rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid var(--fg);
+  gap: 0.6rem 1.5rem;
+  margin-top: 0;
 }
 nav.tag-filter a {
   color: var(--muted);
   text-decoration: none;
-  font-weight: 700;
 }
 nav.tag-filter a.active {
   color: var(--fg);
@@ -794,8 +776,6 @@ nav.tag-filter a:hover {
   gap: 0 3rem;
 }
 
-/* teaser: quiet mono label + thin rule, with the "all →" link sitting below the
-   list. intentionally lighter than the h2+thick-rule treatment on archive pages. */
 .home-teaser { margin: 0; }
 .home-teaser-head {
   display: flex;
@@ -805,9 +785,6 @@ nav.tag-filter a:hover {
   margin: 0 0 0.4rem;
 }
 .home-label {
-  font: 500 0.72rem/1.3 var(--mono);
-  text-transform: lowercase;
-  letter-spacing: 0.015em;
   margin: 0;
   padding: 0;
   border: 0;
@@ -845,12 +822,12 @@ ul.home-list li {
   gap: 0.6rem;
   padding: 0.33rem 0;
 }
-.home-list :is(.date, .year) {
-  order: 2;
+.home-list :is(.date, .year) { order: 2; }
+.home-list :is(.date, .year), .post-list .date {
   font-size: 0.69rem;
 }
-.home-list a { text-decoration: none; }
-.home-list a:hover { text-decoration: underline; }
+:is(.home-list, .post-list) a { text-decoration: none; }
+:is(.home-list, .post-list) a:hover { text-decoration: underline; }
 
 h1.label {
   margin: 0 0 1.5rem;
@@ -871,10 +848,7 @@ article > header h1 {
 
 article > header .dek {
   font-family: var(--serif);
-  font-size: 1.15rem;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
+  font: italic 400 0.96rem/1.4 var(--serif);
   color: var(--fg);
   margin: 0 0 1.25rem;
   opacity: 0.7;
@@ -902,7 +876,7 @@ article code {
 
 /* drop cap — the only opener device. fires on the first paragraph after the
    first h2, or on any paragraph with class="lede". */
-article > h2:first-of-type + p::first-letter,
+article:not(:has(> p.lede)) > h2:first-of-type + p::first-letter,
 article p.lede::first-letter {
   font-family: var(--serif);
   font-size: 3.4em;
@@ -970,19 +944,6 @@ article ul li::before {
   margin-right: 0.5rem;
 }
 
-/* section headings — big serif with a hard rule underneath. */
-article h2 {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-  margin: 3.25rem 0 1.5rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 3px solid var(--accent);
-}
-
 /* blockquote: upright body, thick left rule, right-aligned mono citation. */
 article blockquote {
   margin: 1.75rem 0;
@@ -1000,8 +961,7 @@ article blockquote cite {
   font-size: 0.72rem;
   font-style: normal;
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   text-align: right;
   margin-top: 0.75rem;
@@ -1144,8 +1104,7 @@ section.book-quotes blockquote cite {
   font-family: var(--mono);
   font-size: 0.72rem;
   font-style: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   text-align: right;
   margin-top: 0.5rem;
@@ -1175,8 +1134,7 @@ section.book-quotes blockquote cite {
   font-family: var(--mono);
   font-size: 0.72rem;
   font-style: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   margin-top: 0.9rem;
 }
@@ -1185,24 +1143,12 @@ section.book-quotes blockquote cite {
   border-top: 1px solid var(--rule);
 }
 
-/* surface heading: styled like h2 ("archive") but it's the clickable
-   shuffle action. parallel section header to the archive below. */
 .surface-heading {
   display: block;
   width: 100%;
   text-align: left;
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.1;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  color: var(--fg);
   background: transparent;
-  border: 0;
-  border-bottom: 2px solid var(--fg);
-  margin: 0 0 1.25rem;
-  padding: 0 0 0.4rem;
+  margin-top: 0;
   cursor: pointer;
   transition: color 120ms ease;
 }
@@ -1210,9 +1156,6 @@ section.book-quotes blockquote cite {
   color: var(--muted);
 }
 
-.archive-heading {
-  /* matches h2 in style — already set globally */
-}
 .archive-note {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -1287,8 +1230,7 @@ section.book-quotes blockquote cite {
   font-family: var(--mono);
   font-size: 0.7rem;
   font-style: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   margin-top: 0.6rem;
 }
@@ -1298,8 +1240,7 @@ section.book-quotes blockquote cite {
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   border: 0;
   padding: 0;
@@ -1331,8 +1272,7 @@ section.book-quotes blockquote cite {
   font-family: var(--mono);
   font-size: 0.7rem;
   font-style: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
 }
 
@@ -1348,8 +1288,7 @@ section.book-quotes blockquote cite {
 article .client {
   font-family: var(--mono);
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   display: block;
   margin: 0 0 0.4rem;
@@ -1367,8 +1306,7 @@ article figure.case video {
 article figure.case figcaption {
   font-family: var(--mono);
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.015em;
   color: var(--muted);
   margin: 0.6rem 0 0;
 }
@@ -1512,19 +1450,23 @@ article.sketchbook figure.case.two {
 @media (max-width: 820px) {
   .home .links { flex-flow: row wrap; gap: 0.65rem; }
   .home-teasers { grid-template-columns: 1fr; gap: 1.6rem; }
-  ul.home-list li a { font-size: 1.13rem; }
+  ul.home-list li a, ul.post-list li a:not(.tag) { font-size: 1.13rem; }
 
   ul.book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   ul.book-grid.library { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-  ul.post-list li,
+  ul.post-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.6rem;
+  }
+  ul.post-list .date { grid-column: 2; min-width: 0; }
+  ul.post-list li .tags { grid-column: 1; }
+  ul.post-list li .desc { grid-column: 1 / -1; }
   ul.book-list li {
     grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: 0.3rem 1rem;
   }
-  ul.post-list li .desc,
-  ul.book-list li .desc,
-  ul.post-list li .tags {
+  ul.book-list li .desc {
     grid-column: 2;
   }
 }
@@ -1532,8 +1474,7 @@ article.sketchbook figure.case.two {
 @media (max-width: 640px) {
   :root { font-size: 16px; --gutter: 1rem; }
   body { font-size: 20px; padding-bottom: 4rem; }
-  h2, nav.tag-filter, .surface-heading { font-size: 1.3rem; }
-  nav.tag-filter { gap: 0.5rem 1rem; }
+  nav.tag-filter { justify-content: space-between; gap: 0.5rem; }
   .tagline { font-size: 0.82rem; word-break: break-word; }
   /* project rows stay flex (thumb + text); just tighten for phones */
   ul.project-list li { gap: 0.9rem; }

@@ -18,7 +18,7 @@
     '/wordmarks/wordmark-4.svg?v=2',
     '/wordmarks/wordmark-5.svg?v=2',
     '/wordmarks/wordmark-6.svg?v=2',
-    { light: '/wordmarks/wordmark-7.png?v=2', dark: '/wordmarks/wordmark-7-dark.png?v=2' },
+    { light: '/wordmarks/wordmark-7.webp?v=3', dark: '/wordmarks/wordmark-7-dark.webp?v=3' },
   ];
 
   // Mobile-only fit correction (consumed ONLY by the max-width:820px rule in
@@ -77,12 +77,6 @@
   const turb = document.getElementById('wm-turb');
   if (!stage || !img || !disp || !turb) return;
 
-  // preload so the mid-morph swap is instant (the warp hides any decode hitch anyway)
-  WORDMARKS.forEach((entry) => {
-    const urls = typeof entry === 'string' ? [entry] : [entry.light, entry.dark];
-    urls.forEach((src) => { const p = new Image(); p.src = src; });
-  });
-
   // Set the mobile fit vars for design i (synchronous: correct on first paint).
   function applyFill(i) {
     const f = FILLS[i];
@@ -95,6 +89,25 @@
   let cur = Math.floor(Math.random() * WORDMARKS.length);   // random design on load
   setSrc(WORDMARKS[cur]);
   applyFill(cur);
+
+  // Defer preloading the remaining wordmarks until after load/idle so they don't
+  // compete with first paint or fetch unused light/dark variants.
+  const DARK_THEMES = new Set(['serika', 'dracula', 'nord', 'moonlight']);
+  function preloadOthers() {
+    const isDark = DARK_THEMES.has(document.documentElement.getAttribute('data-theme'));
+    WORDMARKS.forEach((entry, idx) => {
+      if (idx === cur) return;
+      const src = typeof entry === 'string' ? entry : (isDark ? entry.dark : entry.light);
+      const p = new Image();
+      p.src = src;
+    });
+  }
+  const schedulePreload = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(preloadOthers, { timeout: 1500 });
+    else setTimeout(preloadOthers, 300);
+  };
+  if (document.readyState === 'complete') schedulePreload();
+  else window.addEventListener('load', schedulePreload, { once: true });
 
   let animating = false;       // a morph or the load-tease currently owns the filter
   let hovering = false;        // pointer over / keyboard focus on the mark

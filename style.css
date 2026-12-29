@@ -1537,7 +1537,7 @@ article.sketchbook figure.case.two {
 }
 
 @media (max-width: 640px) {
-  html { font-size: 16px; --gutter: 1rem; }
+  :root { font-size: 16px; --gutter: 1rem; }
   body { font-size: 20px; padding-bottom: 4rem; }
   h2, nav.tag-filter, .surface-heading { font-size: 1.3rem; }
   nav.tag-filter { gap: 0.5rem 1rem; }

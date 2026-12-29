@@ -197,13 +197,9 @@ body {
 
 main, article {
   overflow-wrap: anywhere;
+  max-width: var(--page-width);
   margin: 0 auto;
 }
-
-main { max-width: var(--page-width); }
-
-/* Center the entire essay or project so every section shares one measure. */
-article { max-width: 40rem; }
 
 /* sticky footer — footer.js injects .site-footer on every page except home.
    make those pages a flex column so short ones push the footer to the bottom of

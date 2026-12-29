@@ -72,7 +72,9 @@
   // so filtering the masked span would only displace its flat --wm-ink fill and
   // leave the (unwarped) mask shape crisp. Filtering the parent displaces the
   // already-masked letterform instead. (.masthead has overflow:visible for this.)
-  function setWarp(on) { stage.style.filter = on ? 'url(#wm-warp)' : 'none'; }
+  // Toggle a class rather than overwriting style.filter so themes can layer their
+  // own filters (e.g. drop-shadow glow) without being clobbered.
+  function setWarp(on) { stage.classList.toggle('is-warping', on); }
   const disp = document.getElementById('wm-disp');
   const turb = document.getElementById('wm-turb');
   if (!stage || !img || !disp || !turb) return;
@@ -92,9 +94,8 @@
 
   // Defer preloading the remaining wordmarks until after load/idle so they don't
   // compete with first paint or fetch unused light/dark variants.
-  const DARK_THEMES = new Set(['serika', 'dracula', 'nord', 'moonlight']);
   function preloadOthers() {
-    const isDark = DARK_THEMES.has(document.documentElement.getAttribute('data-theme'));
+    const isDark = document.documentElement.getAttribute('data-theme-scheme') === 'dark';
     WORDMARKS.forEach((entry, idx) => {
       if (idx === cur) return;
       const src = typeof entry === 'string' ? entry : (isDark ? entry.dark : entry.light);

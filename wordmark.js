@@ -1,11 +1,11 @@
 // Homepage masthead: a hand-lettered "gray juan" wordmark that morphs between
-// designs on click/tap via an SVG displacement ("warp") transition.
+// designs on click/tap via an SVG displacement ("warp") transition on desktop,
+// and a quick opacity crossfade on mobile or prefers-reduced-motion.
 //
-// Affordances that it's clickable — all warp-based, no extra chrome:
+// Desktop affordances that it's clickable — all warp-based, no extra chrome:
 //   - hover / keyboard focus: a gentle, living shimmer (the warp at low amplitude)
-//   - shortly after load: one subtle wobble, so touch users (who never hover)
-//     still get the "this is alive" hint.
-// Every effect respects prefers-reduced-motion.
+//   - shortly after load: one subtle wobble
+// Mobile (<=820px or coarse/touch pointer) and prefers-reduced-motion skip the warp.
 //
 // Adding a new design: give it the same viewBox as the others ("0 0 1719 1121")
 // so it stays aligned, then add its path to WORDMARKS below. (Source art is
@@ -113,6 +113,8 @@
   let animating = false;       // a morph or the load-tease currently owns the filter
   let hovering = false;        // pointer over / keyboard focus on the mark
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)');
+  const skipWarp = () => reduce.matches || mobile.matches;
 
   function pickNext() {
     return (cur + 1) % WORDMARKS.length;   // step through the cycle, in order
@@ -126,6 +128,13 @@
 
   function shimmerLoop(now) {
     if (animating) { shimmerRAF = 0; return; }     // a morph/tease took over the filter
+    if (skipWarp()) {
+      disp.setAttribute('scale', '0');
+      setWarp(false);
+      shimmerScale = 0;
+      shimmerRAF = 0;
+      return;
+    }
     const target = hovering ? HOVER_SCALE : 0;
     shimmerScale += (target - shimmerScale) * 0.18;
 
@@ -146,7 +155,7 @@
   }
 
   function startShimmer() {
-    if (animating || reduce.matches || shimmerRAF) return;
+    if (animating || skipWarp() || shimmerRAF) return;
     shimmerRAF = requestAnimationFrame(shimmerLoop);
   }
 
@@ -161,8 +170,8 @@
     animating = true;
     const to = pickNext();
 
-    // reduced-motion: skip the warp, do a quick clean crossfade
-    if (reduce.matches) {
+    // reduced-motion or mobile: skip the warp, do a quick clean crossfade
+    if (skipWarp()) {
       img.style.transition = 'opacity .18s ease';
       img.style.opacity = '0';
       setTimeout(() => {
@@ -198,17 +207,17 @@
         disp.setAttribute('scale', '0');
         cur = to;
         animating = false;
-        if (hovering) { shimmerScale = 0; startShimmer(); }  // ease back into the hover shimmer
-        else setWarp(false);                                 // crisp at rest
+        if (hovering && !skipWarp()) { shimmerScale = 0; startShimmer(); }  // ease back into the hover shimmer
+        else setWarp(false);                                                // crisp at rest
       }
     }
     requestAnimationFrame(frame);
   }
 
   // ---- one-time post-load wobble ------------------------------------------
-  // A single low warp pulse so touch users (no hover) still see it's interactive.
+  // A single low warp pulse on desktop so visitors see it's interactive.
   function teaseOnce() {
-    if (animating || hovering || reduce.matches) return;
+    if (animating || hovering || skipWarp()) return;
     animating = true;
     setWarp(true);
     turb.setAttribute('baseFrequency', '0.012');
@@ -222,7 +231,7 @@
       } else {
         disp.setAttribute('scale', '0');
         animating = false;
-        if (hovering) { shimmerScale = 0; startShimmer(); }
+        if (hovering && !skipWarp()) { shimmerScale = 0; startShimmer(); }
         else setWarp(false);
       }
     }
@@ -236,5 +245,5 @@
   stage.addEventListener('focus', () => setHover(true));
   stage.addEventListener('blur', () => setHover(false));
 
-  if (!reduce.matches) setTimeout(teaseOnce, TEASE_DELAY);
+  if (!skipWarp()) setTimeout(teaseOnce, TEASE_DELAY);
 })();

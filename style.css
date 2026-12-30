@@ -1255,6 +1255,12 @@ nav.tag-filter a:hover {
 .masthead:focus-visible {
   outline: none;
 }
+@media (max-width: 820px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .masthead:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
 /* the wordmark is a single-color SVG rendered as a mask so the theme's --wm-ink
    (or gradient --wm-fill) paints the silhouette (external <img> SVGs can't be
    recolored by page CSS). wordmark.js sets --wm-src to the current design's url. */

@@ -18,7 +18,8 @@
     '/wordmarks/wordmark-4.svg?v=2',
     '/wordmarks/wordmark-5.svg?v=2',
     '/wordmarks/wordmark-6.svg?v=2',
-    { light: '/wordmarks/wordmark-7.png?v=2', dark: '/wordmarks/wordmark-7-dark.png?v=2' },
+    { light: '/wordmarks/wordmark-7.webp?v=3', dark: '/wordmarks/wordmark-7-dark.webp?v=3' },
+    '/wordmarks/wordmark-8.webp?v=1',
   ];
 
   // Mobile-only fit correction (consumed ONLY by the max-width:820px rule in
@@ -47,6 +48,7 @@
     { s: 1.0027, x: -0.03, y: -0.06 },
     { s: 1.0042, x: -0.20, y: -0.57 },
     { s: 1.0017, x: -0.06, y: -0.09 },
+    { s: 1.0135, x: -0.67, y: -0.13 },
   ];
 
   const DURATION = 700;        // ms, full morph (out + in)
@@ -72,16 +74,12 @@
   // so filtering the masked span would only displace its flat --wm-ink fill and
   // leave the (unwarped) mask shape crisp. Filtering the parent displaces the
   // already-masked letterform instead. (.masthead has overflow:visible for this.)
-  function setWarp(on) { stage.style.filter = on ? 'url(#wm-warp)' : 'none'; }
+  // Toggle a class rather than overwriting style.filter so themes can layer their
+  // own filters (e.g. drop-shadow glow) without being clobbered.
+  function setWarp(on) { stage.classList.toggle('is-warping', on); }
   const disp = document.getElementById('wm-disp');
   const turb = document.getElementById('wm-turb');
   if (!stage || !img || !disp || !turb) return;
-
-  // preload so the mid-morph swap is instant (the warp hides any decode hitch anyway)
-  WORDMARKS.forEach((entry) => {
-    const urls = typeof entry === 'string' ? [entry] : [entry.light, entry.dark];
-    urls.forEach((src) => { const p = new Image(); p.src = src; });
-  });
 
   // Set the mobile fit vars for design i (synchronous: correct on first paint).
   function applyFill(i) {
@@ -95,6 +93,24 @@
   let cur = Math.floor(Math.random() * WORDMARKS.length);   // random design on load
   setSrc(WORDMARKS[cur]);
   applyFill(cur);
+
+  // Defer preloading the remaining wordmarks until after load/idle so they don't
+  // compete with first paint or fetch unused light/dark variants.
+  function preloadOthers() {
+    const isDark = document.documentElement.getAttribute('data-theme-scheme') === 'dark';
+    WORDMARKS.forEach((entry, idx) => {
+      if (idx === cur) return;
+      const src = typeof entry === 'string' ? entry : (isDark ? entry.dark : entry.light);
+      const p = new Image();
+      p.src = src;
+    });
+  }
+  const schedulePreload = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(preloadOthers, { timeout: 1500 });
+    else setTimeout(preloadOthers, 300);
+  };
+  if (document.readyState === 'complete') schedulePreload();
+  else window.addEventListener('load', schedulePreload, { once: true });
 
   let animating = false;       // a morph or the load-tease currently owns the filter
   let hovering = false;        // pointer over / keyboard focus on the mark

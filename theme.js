@@ -8,14 +8,15 @@
 // data-theme attribute (style.css :root already holds those values).
 (function () {
   const THEMES = [
-    { id: 'mono',       name: 'prefer color?' }, // default b&w — resting label
-    { id: 'cheesecake', name: 'cheesecake' },    // light — cream + magenta
-    { id: 'milkshake',  name: 'milkshake' },     // light — bone + rosé
-    { id: 'sage',       name: 'sage' },          // light — pale green
-    { id: 'serika',     name: 'serika' },        // dark — charcoal + amber
-    { id: 'dracula',    name: 'dracula' },       // dark — indigo + violet
-    { id: 'nord',       name: 'nord' },          // dark — slate + frost cyan
-    { id: 'moonlight',  name: 'moonlight' },     // dark — navy + blossom pink
+    { id: 'mono',          name: 'prefer color?' },               // default b&w — resting label
+    { id: 'phantom',       name: 'phantom',       dark: true },   // dark — midnight indigo + spectral blue/violet glow
+    { id: 'shadow',        name: 'shadow',        dark: true },   // dark — pure black + slate teal + crimson
+    { id: 'chaos-theory',  name: 'chaos theory',  dark: true },   // dark — plum + neon pink + rainbow nav pills + flipped mark
+    { id: 'night-runner',  name: 'night runner',  dark: true },   // dark — asphalt + electric yellow + royal violet
+    { id: 'rainbow-trail', name: 'rainbow trail' },               // light — crisp paper + drifting 9-stop pastel prism
+    { id: 'paper',         name: 'paper' },                       // light — warm cotton manuscript + ruled lines + red-pen marks
+    { id: 'desert-oasis',  name: 'desert oasis' },                // light — warm sand + golden ochre + azure + green nav
+    { id: 'milkshake',     name: 'milkshake' },                   // light — white + ink navy + cyan + 5-color pastel nav
   ];
   const STORAGE_KEY = 'site-theme';
 
@@ -31,11 +32,13 @@
     try { localStorage.setItem(STORAGE_KEY, id); } catch (e) { /* ignore */ }
   }
 
-  // Apply a theme id to <html>. mono => no attribute (falls back to :root).
-  function apply(id) {
+  // Apply a theme to <html>. mono => no attributes (falls back to :root).
+  function apply(theme) {
     const root = document.documentElement;
-    if (id && id !== 'mono') root.setAttribute('data-theme', id);
+    if (theme && theme.id !== 'mono') root.setAttribute('data-theme', theme.id);
     else root.removeAttribute('data-theme');
+    if (theme && theme.dark) root.setAttribute('data-theme-scheme', 'dark');
+    else root.removeAttribute('data-theme-scheme');
   }
 
   // Label for the home-page control: the default shows the invitation; any
@@ -45,8 +48,10 @@
   }
 
   // Run immediately (in <head>, pre-paint): resolve + apply the saved theme.
-  let current = indexOfId(read());
-  apply(THEMES[current].id);
+  // Optional ?theme=<id> query param previews a theme directly.
+  const param = new URLSearchParams(window.location.search).get('theme');
+  let current = indexOfId(param || read());
+  apply(THEMES[current]);
 
   // Wire the rotating control once the DOM is ready (home page only).
   function wire() {
@@ -56,7 +61,7 @@
     btn.setAttribute('aria-label', 'change color theme');
     btn.addEventListener('click', () => {
       current = (current + 1) % THEMES.length;
-      apply(THEMES[current].id);
+      apply(THEMES[current]);
       write(THEMES[current].id);
       btn.textContent = labelFor(current);
     });

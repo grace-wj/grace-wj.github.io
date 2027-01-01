@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css" />
 <script src="/theme.js"></script>
 </head>
@@ -51,7 +51,7 @@
        Want finer captions on the phone part? Record it as two short clips (the ask / the result) and tell me — I'll split this into two captioned figures. -->
 
   <figure class="case tall">
-    <video controls preload="metadata" playsinline poster="claude-bot-demo-poster.png">
+    <video controls preload="metadata" playsinline poster="claude-bot-demo-poster.webp">
       <source src="claude-bot-demo.mp4" type="video/mp4" />
       Your browser does not support embedded video.
       <a href="claude-bot-demo.mp4">Download the clip (mp4)</a>.
@@ -60,13 +60,13 @@
   </figure>
 
   <figure class="case">
-    <img src="claude-bot-pr.png" alt="GitHub pull request opened by the bot, showing the new focus-areas section in the diff." />
+    <img src="claude-bot-pr.webp" alt="GitHub pull request opened by the bot, showing the new focus-areas section in the diff." width="1600" height="871" decoding="async" />
     <figcaption><strong>The result.</strong> Minutes later, a real pull request, reviewed and merged like any other, but created entirely from my phone.</figcaption>
   </figure>
 
   <!-- OPTIONAL infra shot — delete this whole figure if you skip it.
   <figure class="case">
-    <img src="claude-bot-vps.png" alt="VPS terminal showing the claude-bot systemd service active and live logs of the task." />
+    <img src="claude-bot-vps.png" alt="VPS terminal showing the claude-bot systemd service active and live logs of the task." loading="lazy" decoding="async" />
     <figcaption><strong>Where it runs.</strong> The same task in the server logs — the bot runs 24/7 as a hardened service on a €5/month VPS.</figcaption>
   </figure>
   -->
@@ -84,7 +84,7 @@
 
   <!-- ARCHITECTURE DIAGRAM (optional): drop claude-bot-arch.png here and uncomment.
   <figure class="diagram solo">
-    <img src="claude-bot-arch.png" alt="Architecture: phone to Telegram to VPS bot process to Claude Agent SDK to cloned GitHub repo." />
+    <img src="claude-bot-arch.png" alt="Architecture: phone to Telegram to VPS bot process to Claude Agent SDK to cloned GitHub repo." loading="lazy" decoding="async" />
     <figcaption>End to end: a phone message becomes a commit on GitHub.</figcaption>
   </figure>
   -->

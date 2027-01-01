@@ -19,6 +19,7 @@
     '/wordmarks/wordmark-5.svg?v=2',
     '/wordmarks/wordmark-6.svg?v=2',
     { light: '/wordmarks/wordmark-7.webp?v=3', dark: '/wordmarks/wordmark-7-dark.webp?v=3' },
+    '/wordmarks/wordmark-8.webp?v=1',
   ];
 
   // Mobile-only fit correction (consumed ONLY by the max-width:820px rule in
@@ -47,6 +48,7 @@
     { s: 1.0027, x: -0.03, y: -0.06 },
     { s: 1.0042, x: -0.20, y: -0.57 },
     { s: 1.0017, x: -0.06, y: -0.09 },
+    { s: 1.0135, x: -0.67, y: -0.13 },
   ];
 
   const DURATION = 700;        // ms, full morph (out + in)

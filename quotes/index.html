@@ -91,7 +91,7 @@
     const bits = [];
     if (source.title) bits.push(source.title);
     if (source.author) bits.push(source.author);
-    cite.textContent = bits.join(' — ');
+    cite.textContent = bits.join(', ');
     parent.appendChild(cite);
   }
 
@@ -145,7 +145,7 @@
   }
 
   const note = document.getElementById('archive-note');
-  note.textContent = `${QUOTES.length} quotes across ${THEMES.length} themes — some appear under more than one.`;
+  note.textContent = `${QUOTES.length} quotes across ${THEMES.length} themes. Some appear under more than one.`;
 
   const archive = document.getElementById('quote-archive');
 

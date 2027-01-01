@@ -75,7 +75,7 @@
     const a = document.createElement('a');
     a.className = 'project-tile square';
     a.href = p.url || '#';
-    const label = [p.name, p.year ? '(' + p.year + ')' : '', p.description ? '— ' + p.description : '']
+    const label = [p.name, p.year ? '(' + p.year + ')' : '', p.description ? ', ' + p.description : '']
       .filter(Boolean).join(' ');
     a.setAttribute('aria-label', label);
 
@@ -94,7 +94,7 @@
     const a = document.createElement('a');
     a.className = 'project-tile' + (extraClass ? ' ' + extraClass : '');
     a.href = p.url || '#';
-    const label = [p.name, p.year ? '(' + p.year + ')' : '', p.description ? '— ' + p.description : '']
+    const label = [p.name, p.year ? '(' + p.year + ')' : '', p.description ? ', ' + p.description : '']
       .filter(Boolean).join(' ');
     a.setAttribute('aria-label', label);
 

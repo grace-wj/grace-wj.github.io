@@ -57,7 +57,7 @@
     <li>You cannot see any other cars besides the one you are currently in</li>
   </ul>
 
-  <p class="lede">I first heard this puzzle from a friend a couple of years ago (as far as I know, original credit belongs to <a href="https://www.youtube.com/watch?v=y5TExT6QNCc">Ben Tupper</a>). Since then, I&rsquo;ve given the question to a number of friends, and I always enjoy hearing the variety of ideas they come up with in search of an answer. Interestingly, people&rsquo;s progression of thought is often quite similar&mdash;most of my friends have initially jumped right to vandalism. Smashing the lightbulb, defacing the train car, and breaking out of the train were all answers I heard before I started including &ldquo;NO BREAKING ANYTHING&rdquo; in my problem description.</p>
+  <p class="lede">I first heard this puzzle from a friend a couple of years ago (as far as I know, original credit belongs to <a href="https://www.youtube.com/watch?v=y5TExT6QNCc">Ben Tupper</a>). Since then, I&rsquo;ve given the question to a number of friends, and I always enjoy hearing the variety of ideas they come up with in search of an answer. Interestingly, people&rsquo;s progression of thought is often quite similar. Most of my friends have initially jumped right to vandalism. Smashing the lightbulb, defacing the train car, and breaking out of the train were all answers I heard before I started including &ldquo;NO BREAKING ANYTHING&rdquo; in my problem description.</p>
 
   <p>The second idea most people come up with is probably the most intuitive answer: choose a direction, turn every car&rsquo;s lightbulb off (or on), and keep walking until every lightbulb you come across is off. In reality, this strategy would work reasonably well. With each turned-off lightbulb you see, the more confident you can be that you&rsquo;ve already looped around the train. <a href="https://math.uchicago.edu/~timblack/blog/train.html">Tim Black</a> gives a formula to calculate the number of cars you&rsquo;d have to walk in order to determine the length of the train with 99% certainty. But with this method, you still cannot know for sure that the lightbulbs you&rsquo;re coming across weren&rsquo;t just off from the beginning and the true length of the train is greater than the distance you&rsquo;ve walked. For the sake of the puzzle, assume your solution must give the number of cars with 100% certainty.</p>
 
@@ -99,7 +99,7 @@
 
   <p>The number of cars you have to walk between before one of the end conditions occurs is given by <em>n(n + 1)/2 + n</em>, where <em>n</em> is the number of cars in the train. Thus, the distance you have to walk grows quadratically with <em>n</em>, and the algorithm&rsquo;s time complexity is O(n&sup2;).</p>
 
-  <p>As mentioned before, it&rsquo;s possible to do better&mdash;here, I&rsquo;ll model the linear time algorithm given by Ben Tupper on the same 8-car train.</p>
+  <p>As mentioned before, it&rsquo;s possible to do better. Here, I&rsquo;ll model the linear time algorithm given by Ben Tupper on the same 8-car train.</p>
 
   <figure class="diagram solo">
     <img src="img/circular-train/setup.webp" alt="The same 8-car circular train, reset to its initial randomized state for the linear algorithm." width="839" height="829" loading="lazy" decoding="async" />
